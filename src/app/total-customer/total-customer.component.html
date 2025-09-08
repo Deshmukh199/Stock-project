@@ -1,0 +1,35 @@
+  <div class="container-fluid py-4">
+    <div class="card shadow-lg mb-4">
+      <div class="card-header text-center text-white" style=" background-color: #1f4068;">
+        <h4 class="fw-bold">Customer Information</h4>
+      </div>
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered text-center align-middle">
+            <thead class="table-primary">
+              <tr>
+                <th>Customer Name</th>
+                <th>Amount Invested</th>
+                <th>Current Value (as on Date)</th>
+                <th>Overall P & L</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let c of customers">
+                <td>{{ c.name }}</td>
+                <td>{{ formatINR(c.invested) }}</td>
+                <td>{{ formatINR(c.currentValue) }}</td>
+                <td [ngClass]="{'text-success fw-bold': c.profitLoss >= 0, 'text-danger fw-bold': c.profitLoss < 0}">
+                  {{ c.profitLoss >= 0 ? '+' : '' }}{{ formatINR(c.profitLoss) }}
+                </td>
+              </tr>
+              <tr *ngIf="customers.length === 0 && !loading">
+                <td colspan="4" class="text-center">No customer data available.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      
+    </div>
+  </div>

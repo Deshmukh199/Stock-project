@@ -1,0 +1,64 @@
+<div class="container-fluid min-vh-100 d-flex justify-content-center align-items-center bg-light">
+  <div class="row w-100">
+    <div class="col-lg-8 col-md-10 col-sm-12 mx-auto">
+      <div class="card shadow-lg border-0 rounded-4 overflow-hidden">
+        <div class="row g-0">
+
+          <!-- Left Panel (Brand / Image) -->
+          <div class="col-md-6 d-none d-md-flex bg-dark text-white flex-column justify-content-center align-items-center p-4">
+            <img src="logo_symbol_white.svg"
+                 alt="Stack Monitoring"
+                 class="img-fluid rounded mb-3"
+                 style="max-height: 220px; object-fit: cover;">
+            <h3 class="fw-bold text-center">Lagarius Atman Project</h3>
+            <p class="text-success text-center">Monitor, Analyze & Secure your Infrastructure</p>
+          </div>
+
+          <!-- Right Panel (Login Form) -->
+          <div class="col-md-6 bg-white d-flex flex-column justify-content-center p-5">
+            <h2 class="text-center mb-4 fw-bold text-primary">Login</h2>
+
+            <form (ngSubmit)="onLogin()" #loginForm="ngForm" class="needs-validation" novalidate>
+
+              <!-- Username -->
+              <div class="mb-3">
+                <label for="userId" class="form-label fw-semibold">Username</label>
+                <input type="text"
+                       id="userId"
+                       name="userId"
+                       class="form-control form-control-lg"
+                       placeholder="Enter your username"
+                       required
+                       [(ngModel)]="loginData.userId">
+              </div>
+
+              <!-- Password -->
+              <div class="mb-4">
+                <label for="password" class="form-label fw-semibold">Password</label>
+                <input type="password"
+                       id="password"
+                       name="password"
+                       class="form-control form-control-lg"
+                       placeholder="Enter your password"
+                       required
+                       [(ngModel)]="loginData.password">
+              </div>
+
+              <!-- Submit Button -->
+              <button type="submit" 
+                      class="btn btn-primary btn-lg w-100 shadow-sm"
+                      [disabled]="!loginForm.valid">
+                Login
+              </button>
+            </form>
+
+            <p class="text-muted text-center mt-4 small">
+              © Atman Cloud Consultants Pvt Ltd
+            </p>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

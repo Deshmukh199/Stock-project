@@ -1,0 +1,350 @@
+  :host {
+    display: block;
+    background-color: #1a1a2e;
+    font-family: 'Inter', sans-serif;
+    color: #d1d1e9;
+  }
+
+  * {
+    color: #fff;
+    box-sizing: border-box;
+  }
+
+  /* Dashboard Container */
+  .dashboard-container {
+    background-color: #162447;
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7);
+    padding: 20px;
+    min-height: 90vh;
+  }
+
+  /* Section Headers */
+  .management-header h2,
+  .stock-table-section h2,
+  .customer-table-section h2 {
+    margin: 0 0 15px;
+    font-size: 1.6rem;
+    font-weight: 700;
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5);
+    
+  }
+
+  /* Stock & Customer Sections */
+  .stock-table-section,
+  .customer-table-section {
+    background-color: #1f4068;
+    border-radius: 10px;
+    padding: 20px;
+    box-shadow: inset 0 0 15px rgba(0, 0, 0, 0.4);
+    
+  }
+
+  .customer-table-section {
+    margin-top: 30px;
+  }
+
+  /* Tables */
+  /* Tables */
+  /* Tables */
+  .table {
+    margin: 0;
+    color: #fff;
+    border-collapse: separate;   /* allow spacing */
+    border-spacing: 0 1px;     
+    background-color: #162447; /* space between rows */
+    
+  }
+
+  .table thead th {
+    font-size: 0.9em;
+    text-transform: uppercase;
+    color: #fff;
+    border: none;
+    letter-spacing: 0.5px;
+    background-color: #1f4068;
+    padding: 14px;
+    
+  }
+
+  .table tbody tr {
+    background-color: #27496d;
+    transition: all 0.2s ease-in-out;
+    border-radius: 8px;          /* rounded rows */
+    overflow: hidden;
+
+  }
+
+  /* .table tbody tr:nth-child(even) {
+    background-color: #223b5c;
+  } */
+
+  .table tbody tr:hover {
+    background-color: #2e628a;
+    transform: scale(1.01);
+  }
+
+  .table td {
+    border: none;
+    padding: 16px 20px;          /* more breathing room */
+    background-color: transparent;  /* row bg handles color */
+    vertical-align: middle; 
+    color: #fff;
+  }
+
+  /* No data row */
+  .no-data {
+    text-align: center;
+    font-style: italic;
+    color: #8c92ac;
+    padding: 20px;
+    background-color: #223b5c; /* keep dark bg */
+    border-radius: 6px;
+  }
+
+
+  /* Summary Cards */
+  .summary-cards .card {
+    background: #1f4068;
+    border: none;
+    color: #fff;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+    display: grid;
+  }
+
+  .summary-cards .card:hover {
+    transform: translateY(-3px);
+  }
+
+  .circle {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 1.6rem;
+    font-weight: 700;
+    border: 5px solid;
+    margin: auto;
+    transition: transform 0.3s ease;
+  }
+
+  .circle:hover {
+    transform: scale(1.1);
+  }
+
+  /* Circle colors */
+  .circle.green {
+    border-color: #38c49e;
+    background-color: rgba(56, 196, 158, 0.1);
+  }
+
+  .circle.blue {
+    border-color: #4a91f5;
+    background-color: rgba(74, 145, 245, 0.1);
+  }
+
+  .circle.yellow {
+    border-color: #f7b42c;
+    background-color: rgba(247, 180, 44, 0.1);
+  }
+
+  .circle.red {
+    border-color: #e65251;
+    background-color: rgba(230, 82, 81, 0.1);
+  }
+
+  .button-class button{
+    margin-left: 10px;
+  }
+  /* Buttons */
+  .btn {
+    font-weight: 600;
+    border-radius: 8px;
+    padding: 10px 20px;
+    transition: all 0.2s ease;
+    margin-bottom: 10px;
+    
+  }
+
+  .btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.6);
+  }
+
+  /* Responsive */
+  @media (max-width: 992px) {
+    .circle {
+      width: 70px;
+      height: 70px;
+      font-size: 1.4rem;
+    }
+  }
+
+  @media (max-width: 768px) {
+
+    .stock-table-section h2,
+    .customer-table-section h2 {
+      font-size: 1.3rem;
+    }
+  }
+  .dashboard-container {
+    background-color: #162447;
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7);
+    padding: 20px;
+    min-height: 90vh;
+    color: #fff;
+  }
+
+  /* Section Header */
+  .client-table-section h2 {
+    margin-bottom: 15px;
+    font-size: 1.6rem;
+    font-weight: 700;
+    text-shadow: 1px 1px 3px rgba(0,0,0,0.5);
+  }
+
+  /* Table Styling */
+  .table {
+    margin: 0;
+    color: #fff;
+    border-collapse: separate;
+    border-spacing: 0 1px;
+    background-color: #162447;
+  }
+
+  .table thead th {
+    font-size: 0.9em;
+    text-transform: uppercase;
+    color: #fff;
+    border: none;
+    background-color: #1f4068;
+    padding: 14px;
+  }
+
+  .table tbody tr {
+    background-color: #27496d;
+    transition: all 0.2s ease-in-out;
+    border-radius: 8px;
+  }
+
+  .table tbody tr:hover {
+    background-color: #2e628a;
+  }
+
+  .table td {
+    border: none;
+    padding: 16px 20px;
+    vertical-align: middle;
+    color: #fff;
+  }
+
+  .no-data {
+    text-align: center;
+    font-style: italic;
+    color: #8c92ac;
+    padding: 20px;
+    background-color: #223b5c;
+    border-radius: 6px;
+  }
+
+  /* Responsive */
+  @media (max-width: 768px) {
+    .client-table-section h2 {
+      font-size: 1.3rem;
+    }
+  }
+
+  /* Container and cards already have your theme colors */
+  .dashboard-container {
+    background-color: #162447; /* Dark blue-ish background */
+    color: #fff;
+  }
+
+  /* Client table section */
+  .client-table-section {
+    background-color: #1f2851; /* Slightly lighter than background */
+    border-radius: 10px;
+    color: #fff;
+  }
+
+  /* Table */
+  .table {
+    color: #fff;
+  }
+
+  .table th,
+  .table td {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  /* Dropdown / Select Box */
+  .form-select {
+    background-color: #1a1f4b; /* Dark blue for input background */
+    color: #fff; /* White text */
+    border: 1px solid #3b3f72; /* Slight border for better visibility */
+    border-radius: 5px;
+    padding: 8px 12px;
+  }
+
+  /* Option text inside select */
+  .form-select option {
+    background-color: #1a1f4b; /* Same dark background for options */
+    color: #fff; /* White text */
+  }
+
+  /* Hover / Focus effect for dropdown */
+
+/* Table container allows scrolling on overflow */
+.table-responsive {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Table */
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: auto; /* let columns resize naturally */
+  font-size: 0.95rem;
+}
+
+/* Cells */
+.table th, 
+.table td {
+  text-align: center;
+  vertical-align: middle;
+  padding: 12px 8px;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+}
+
+/* Column width hints (not strict, just min-widths) */
+.table th:nth-child(1), .table td:nth-child(1) { min-width: 80px; }   /* Stock ID */
+.table th:nth-child(2), .table td:nth-child(2) { min-width: 140px; } /* Customer Name */
+.table th:nth-child(3), .table td:nth-child(3) { min-width: 200px; } /* Stock Name */
+.table th:nth-child(4), .table td:nth-child(4) { min-width: 80px; }  /* Lot */
+.table th:nth-child(5), .table td:nth-child(5) { min-width: 120px; } /* Purchase Date */
+.table th:nth-child(6), .table td:nth-child(6) { min-width: 120px; } /* Purchase Price */
+.table th:nth-child(7), .table td:nth-child(7) { min-width: 120px; } /* Quantity */
+.table th:nth-child(8), .table td:nth-child(8) { min-width: 140px; } /* Value Invested */
+.table th:nth-child(9), .table td:nth-child(9) { min-width: 140px; } /* Current Value */
+.table th:nth-child(10), .table td:nth-child(10) { min-width: 160px; } /* Profit/Loss */
+
+/* Responsive tweaks */
+@media (max-width: 992px) {
+  .table th, .table td { 
+    font-size: 0.85rem; 
+    padding: 8px 6px; 
+  }
+}
+
+@media (max-width: 768px) {
+  .table th, .table td { 
+    font-size: 0.75rem; 
+    padding: 6px 4px; 
+  }
+}

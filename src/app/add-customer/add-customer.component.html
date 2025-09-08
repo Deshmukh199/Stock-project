@@ -1,0 +1,92 @@
+<div class="container-fluid d-flex justify-content-center align-items-center py-4">
+  <div class="form-container shadow-lg">
+    <h2 class="mb-4">Add New Customer</h2>
+
+    <form #customerForm="ngForm" (ngSubmit)="submitCustomer(customerForm)" novalidate>
+
+      <!-- Name & DOB -->
+      <div class="row g-3">
+        <div class="col-md-6">
+          <div class="form-group">
+            <label for="customer_name">Full Name:</label>
+            <input id="customer_name" name="customer_name" class="form-control"
+                   type="text" [(ngModel)]="customer.customer_name"
+                   required minlength="2" placeholder="John Doe">
+          </div>
+        </div>
+
+        <div class="col-md-6">
+          <div class="form-group">
+            <label for="dob">Date of Birth:</label>
+            <input id="dob" name="dob" class="form-control"
+                   type="date" [(ngModel)]="customer.dob" required>
+          </div>
+        </div>
+      </div>
+
+      <!-- Gender & Contact -->
+      <div class="row g-3">
+        <div class="col-md-6">
+          <div class="form-group">
+            <label for="gender">Gender:</label>
+            <select id="gender" name="gender" class="form-select"
+                    [(ngModel)]="customer.gender" required>
+              <option value="" disabled selected>-- Select Gender --</option>
+              <option value="Male">Male</option>
+              <option value="Female">Female</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="col-md-6">
+          <div class="form-group">
+            <label for="contact_number">Contact Number:</label>
+            <input id="contact_number" name="contact_number" class="form-control"
+                   type="tel" [(ngModel)]="customer.contact_number"
+                   pattern="^[0-9]{7,15}$" required placeholder="9876543210">
+          </div>
+        </div>
+      </div>
+
+      <!-- Email -->
+      <div class="form-group">
+        <label for="email">Email:</label>
+        <input id="email" name="email" class="form-control"
+               type="email" [(ngModel)]="customer.email"
+               required placeholder="name@example.com">
+      </div>
+
+      <!-- Country & State -->
+      <div class="row g-3">
+        <div class="col-md-6">
+          <div class="form-group">
+            <label for="country">Country:</label>
+            <input id="country" name="country" class="form-control"
+                   type="text" [(ngModel)]="customer.country" required placeholder="India">
+          </div>
+        </div>
+
+        <div class="col-md-6">
+          <div class="form-group">
+            <label for="state">State:</label>
+            <input id="state" name="state" class="form-control"
+                   type="text" [(ngModel)]="customer.state" required placeholder="Maharashtra">
+          </div>
+        </div>
+      </div>
+
+      <!-- Alerts -->
+      <div *ngIf="successMessage" class="alert alert-success mt-3" role="alert">{{ successMessage }}</div>
+      <div *ngIf="errorMessage" class="alert alert-danger mt-3" role="alert">{{ errorMessage }}</div>
+
+      <!-- Buttons -->
+      <div class="d-grid gap-2 mt-3">
+        <button type="submit" class="btn submit-btn" [disabled]="customerForm.invalid || submitting">
+          Add Customer
+        </button>
+      </div>
+
+    </form>
+  </div>
+</div>

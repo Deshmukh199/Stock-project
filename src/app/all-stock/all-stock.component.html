@@ -1,0 +1,46 @@
+<div class="card shadow-lg mb-4 stock-table-section" style="">
+  <div class="card-header text-center">
+    <h4 class="fw-bold ">All Stocks</h4>
+  </div>
+
+  <div class="card-body p-0">
+    <div *ngIf="loading" class="text-center p-4">
+      <div class="spinner-border text-primary" role="status"></div>
+      <p class="mt-2">Loading stock data...</p>
+    </div>
+
+    <div class="table-responsive" *ngIf="!loading">
+      <table class="table text-center align-middle">
+        <thead>
+          <tr>
+            <th>Customer</th>
+            <th>Company</th>
+            <th>Ticker</th>
+            <th>Purchase Price</th>
+            <th>Quantity</th>
+            <th>Value Invested</th>
+            <th>Current Value</th>
+            <th>Profit / Loss</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let stock of allStocks">
+            <td>{{ stock.Customer_Name }}</td>
+            <td>{{ stock.Company_Name }}</td>
+            <td>{{ stock.Ticker }}</td>
+            <td>{{ formatINR(stock.Purchase_Price) }}</td>
+            <td>{{ stock.Quantity_Purchased }}</td>
+            <td>{{ formatINR(stock.Value_Invested || 0) }}</td>
+            <td>{{ formatINR(stock.Current_Value || 0) }}</td>
+            <td [ngClass]="stock.Profit_Loss && stock.Profit_Loss >= 0 ? 'text-success fw-bold' : 'text-danger fw-bold'">
+              {{ formatINR(stock.Profit_Loss || 0) }}
+            </td>
+          </tr>
+          <tr *ngIf="allStocks.length === 0 && !loading">
+            <td colspan="8" class="no-data">No stock data available.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>

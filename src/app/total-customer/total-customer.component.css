@@ -1,0 +1,93 @@
+/* Section Styling */
+.stock-table-section {
+  background-color: #1f2851;
+  border-radius: 10px;
+  padding: 20px;
+  color: #fff;
+}
+
+/* Table */
+.table {
+  width: 100%;
+  margin: 0;
+  color: #fff;
+  border-collapse: separate;
+  border-spacing: 0 1px;
+  background-color: #162447;
+  font-size: 0.95rem;
+  table-layout: auto;
+  border: 1px solid  #142438;;
+  
+}
+
+/* Header */
+.table thead th {
+  font-size: 0.9em;
+  text-transform: uppercase;
+  color: #fff;
+  border: none;
+  background-color: #1f4068;
+  padding: 14px;
+  letter-spacing: 0.5px;
+  
+}
+
+/* Rows */
+.table tbody tr {
+  background-color: #27496d;
+  transition: all 0.2s ease-in-out;
+  border-radius: 8px;
+}
+
+.table tbody tr:hover {
+  background-color: #2e628a;
+  transform: scale(1.01);
+}
+
+/* Cells */
+.table th,
+.table td {
+  text-align: center;
+  vertical-align: middle;
+  padding: 12px 8px;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+  border: none;
+   background-color: #1f4068;
+   color: #FFF;
+}
+
+/* Column width hints */
+.table th:nth-child(1), .table td:nth-child(1) { min-width: 120px; } /* Customer */
+.table th:nth-child(2), .table td:nth-child(2) { min-width: 180px; } /* Company */
+.table th:nth-child(3), .table td:nth-child(3) { min-width: 120px; } /* Ticker */
+.table th:nth-child(4), .table td:nth-child(4) { min-width: 140px; } /* Purchase Price */
+.table th:nth-child(5), .table td:nth-child(5) { min-width: 100px; } /* Quantity */
+.table th:nth-child(6), .table td:nth-child(6) { min-width: 160px; } /* Value Invested */
+.table th:nth-child(7), .table td:nth-child(7) { min-width: 160px; } /* Current Value */
+.table th:nth-child(8), .table td:nth-child(8) { min-width: 160px; } /* Profit/Loss */
+
+/* No data row */
+.no-data {
+  text-align: center;
+  font-style: italic;
+  color: #8c92ac;
+  padding: 20px;
+  background-color: #223b5c;
+  border-radius: 6px;
+}
+
+/* Responsive */
+@media (max-width: 992px) {
+  .table th, .table td {
+    font-size: 0.85rem;
+    padding: 8px 6px;
+  }
+}
+
+@media (max-width: 768px) {
+  .table th, .table td {
+    font-size: 0.75rem;
+    padding: 6px 4px;
+  }
+}

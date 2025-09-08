@@ -1,0 +1,120 @@
+<div class="container-fluid d-flex justify-content-center align-items-center py-4">
+  <div class="form-container shadow-lg">
+    <h2 class="mb-4">New Stock Entry</h2>
+
+    <form #stockForm="ngForm" class="stock-form" (ngSubmit)="submitNewStockEntry(stockForm)">
+
+      <!-- Customer -->
+    <!-- Customer -->
+<div class="row g-3">
+  <div class="col-md-12">
+    <div class="form-group">
+      <label for="customerSelect">Select Customer:</label>
+      <select id="customerSelect" class="form-select"
+        [(ngModel)]="newStockFormData.customerName" name="customerNameSelect">
+        <option value="" disabled selected>-- Select Customer --</option>
+        <option *ngFor="let customer of ALL_CUSTOMERS" [value]="customer.name">
+          {{ customer.name }}
+        </option>
+      </select>
+    </div>
+  </div>
+</div>
+
+<!-- Stock Ticker -->
+<div class="row g-3">
+  <div class="col-md-12">
+    <div class="form-group">
+      <label for="stockTicker">Select Stock Ticker:</label>
+      <select id="stockTicker" class="form-select"
+        [(ngModel)]="newStockFormData.stockTicker"
+        (change)="onTickerChange(newStockFormData.stockTicker)"
+        name="stockTickerSelect">
+        <option value="" disabled selected>-- Select Ticker --</option>
+        <option *ngFor="let stock of ALL_STOCKS" [value]="stock.ticker">
+          {{ stock.ticker }} - {{ stock.companyName }}
+        </option>
+      </select>
+    </div>
+  </div>
+</div>
+
+<!-- Company Name (auto-filled, still editable if needed) -->
+<div class="form-group">
+  <label for="companyName">Company Name:</label>
+  <input id="companyName" type="text" class="form-control"
+    [(ngModel)]="newStockFormData.companyName" name="companyName" readonly>
+</div>
+
+      <!-- Lot & Purchase Date -->
+      <div class="row g-3">
+        <div class="col-md-6">
+          <div class="form-group">
+            <label for="lot">Lot:</label>
+            <input id="lot" type="number" class="form-control"
+              [(ngModel)]="newStockFormData.lot" name="lot">
+          </div>
+        </div>
+
+        <div class="col-md-6">
+          <div class="form-group">
+            <label for="purchaseDate">Purchase Date:</label>
+            <input id="purchaseDate" type="date" class="form-control"
+              [(ngModel)]="newStockFormData.purchaseDate" name="purchaseDate">
+          </div>
+        </div>
+      </div>
+
+      <!-- Purchase Price & Quantity -->
+      <div class="row g-3">
+        <div class="col-md-6">
+          <div class="form-group">
+            <label for="purchasePrice">Purchase Price (INR):</label>
+            <input id="purchasePrice" type="number" class="form-control"
+              [(ngModel)]="newStockFormData.purchasePrice" name="purchasePrice">
+          </div>
+        </div>
+
+        <div class="col-md-6">
+          <div class="form-group">
+            <label for="quantity">Quantity Purchased:</label>
+            <input id="quantity" type="number" class="form-control"
+              [(ngModel)]="newStockFormData.quantity" name="quantity">
+          </div>
+        </div>
+      </div>
+
+      <!-- Target Price & Days -->
+      <div class="row g-3">
+        <div class="col-md-6">
+          <div class="form-group">
+            <label for="targetPrice">Target Price (INR):</label>
+            <input id="targetPrice" type="number" class="form-control"
+              [(ngModel)]="newStockFormData.targetPrice" name="targetPrice">
+          </div>
+        </div>
+
+        <div class="col-md-6">
+          <div class="form-group">
+            <label for="targetDays">Target Days:</label>
+            <input id="targetDays" type="number" class="form-control"
+              [(ngModel)]="newStockFormData.targetDays" name="targetDays">
+          </div>
+        </div>
+      </div>
+
+      <!-- Stop Loss -->
+      <div class="form-group">
+        <label for="stopLoss">Stop Loss (INR):</label>
+        <input id="stopLoss" type="number" class="form-control"
+          [(ngModel)]="newStockFormData.stopLoss" name="stopLoss">
+      </div>
+
+      <!-- Buttons -->
+      <div class="d-grid gap-2 mt-3">
+        <button type="submit" class="btn submit-btn">Submit Stock Entry</button>
+      
+      </div>
+    </form>
+  </div>
+</div>
